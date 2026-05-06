@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo } from "react";
-import { Identity } from "@clockworklabs/spacetimedb-sdk";
+import { Identity } from "spacetimedb";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   DbConnection,
@@ -179,7 +179,7 @@ export const useSpacetimeDB = () => {
         const token = localStorage.getItem("spacetimedb_token");
         const builder = DbConnection.builder()
           .withUri(spacetimeConfig.uri)
-          .withModuleName(spacetimeConfig.moduleName);
+          .withDatabaseName(spacetimeConfig.moduleName);
 
         if (token) {
           builder.withToken(token);
@@ -192,23 +192,30 @@ export const useSpacetimeDB = () => {
                 localStorage.setItem("spacetimedb_token", receivedToken);
               }
 
+              console.log(
+                'Connected to SpacetimeDB with identity:',
+                identity.toHexString()
+              );
+
               dispatch(setIdentity(identity.toHexString()));
               dispatch(setConnectionStatus("connected"));
               dispatch(setConnection(conn));
               connectionState.setConnecting(false);
-
+          
               setTimeout(() => {
                 setupSubscriptions(conn);
               }, spacetimeConfig.subscriptionDelay);
             }
           )
           .onDisconnect((_ctx: ErrorContext, error?: Error) => {
+            console.log('Disconnected from SpacetimeDB');
             connectionState.setConnecting(false);
             dispatch(setConnectionStatus("disconnected"));
             dispatch(setConnection(null));
             dispatch(clearAllTables());
           })
           .onConnectError((_ctx: ErrorContext, error: Error) => {
+            console.log('Error connecting to SpacetimeDB:', error);
             if (!connectionState.isIntentionalDisconnect()) {
               connectionState.setConnecting(false);
               dispatch(setError(error.message));

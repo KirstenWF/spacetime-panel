@@ -3,7 +3,7 @@ import {
   ProductType,
   SumType,
   ProductTypeElement,
-} from "@clockworklabs/spacetimedb-sdk";
+} from "spacetimedb";
 import * as GeneratedModule from "@/generated";
 import { safeStringify } from "@/utils/serialization";
 import { FieldMetadata } from "@/types/spacetime";

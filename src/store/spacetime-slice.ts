@@ -1,7 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { Identity } from "@clockworklabs/spacetimedb-sdk";
 import { DbConnection } from "@/generated";
-import { processTableDataForRedux } from "@/utils/serialization";
 
 type ConnectionStatus = "disconnected" | "connecting" | "connected" | "error";
 

@@ -8,7 +8,7 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
-        ignoredActions: ["spacetime/setTableData"],
+        ignoredActions: ["spacetime/setTableData", "spacetime/setConnection"],
         ignoredPaths: ["spacetime"],
       },
     }),
